@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Dayana 🌷</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff6f91, #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .envelope, .story, .card {
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 25px;
+            max-width: 90%;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+            z-index: 2;
+            display: none;
+        }
+
+        .envelope { display: block; }
+
+        .envelope-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .open-btn {
+            font-size: 1.2em;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+        }
+
+        h1 { font-size: 2em; }
+        h2 { font-size: 1.4em; }
+
+        p {
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .story img {
+            width: 100%;
+            max-width: 320px;
+            margin-top: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .tulips {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .tulip {
+            position: absolute;
+            top: -50px;
+            font-size: 2em;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🎶 Música -->
+<audio id="music" loop>
+    <source src="those-eyes.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ✉️ SOBRE -->
+<div class="envelope" id="envelope">
+    <div class="envelope-icon">💌</div>
+    <button class="open-btn" onclick="openLetter()">
+        Para: Dayana Hernández
+    </button>
+</div>
+
+<!-- 💞 HISTORIA -->
+<div class="story" id="story">
+    <h1>Nuestra pequeña y hermosa historia juntos 💕</h1>
+    <img id="storyImg" src="foto1.jpg">
+</div>
+
+<!-- 💖 CARTA ORIGINAL -->
+<div class="card" id="card">
+    <h1>💖 Dayana, mi amor 💖</h1>
+    <div class="tulips">🌷🌷🌷🌷🌷</div>
+
+    <p>
+        Llegaste a mi vida y todo tuvo sentido.
+        Juntos formamos algo hermoso, algo real,
+        algo que hoy tiene nombre y sonrisa:
+        nuestro pequeño <b>Javier</b>.
+        <br><br>
+        Estos <b>2 años juntos</b> han sido el viaje
+        más lindo de mi vida, y no quiero caminar
+        con nadie más que contigo.
+        <br><br>
+        Así que hoy quiero preguntarte algo
+        desde lo más profundo de mi corazón…
+    </p>
+
+    <h2>🌹 ¿Quieres ser mi cita este 14 de febrero? 🌹</h2>
+
+    <button onclick="yes()">Sí, mi amor 💘</button>
+    <button onclick="no()">No 😳</button>
+</div>
+
+<script>
+    // Tulipanes
+    for (let i = 0; i < 25; i++) {
+        let t = document.createElement("div");
+        t.className = "tulip";
+        t.innerText = "🌷";
+        t.style.left = Math.random() * 100 + "vw";
+        t.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(t);
+    }
+
+    let current = 1;
+
+    function openLetter() {
+        document.getElementById("envelope").style.display = "none";
+        document.getElementById("story").style.display = "block";
+        document.getElementById("music").play();
+
+        const img = document.getElementById("storyImg");
+
+        const interval = setInterval(() => {
+            current++;
+            if (current > 10) {
+                clearInterval(interval);
+                document.getElementById("story").style.display = "none";
+                document.getElementById("card").style.display = "block";
+            } else {
+                img.src = `foto${current}.jpg`;
+            }
+        }, 5000); // 5 segundos por foto
+    }
+
+    function yes() {
+        document.getElementById("card").innerHTML = `
+            <h1>💞 TE AMO, DAYANA 💞</h1>
+            <p>
+                Gracias por decir que sí, por amarme
+                y por ser la mamá más hermosa para nuestro pequeño Javier.
+                <br><br>
+                Prometo seguir eligiéndote cada día,
+                hoy, mañana y siempre. No como una obligacion si no como una eleccion
+                <br><br>
+                Nos vemos este 14 de febrero, mi amor ❤️
+            </p>
+        `;
+    }
+
+    function no() {
+        document.querySelector("button").style.transform = "scale(1.6)";
+    }
+</script>
+
+</body>
+</html>
